@@ -1,29 +1,26 @@
-```yaml
 version: 0.2
 
 phases:
   build:
     commands:
       - echo "Checking index.html..."
+
       - |
         if [ ! -f index.html ]; then
           echo "FAILED: index.html not found!"
           exit 1
         fi
+
       - echo "Checking for Bajrang Transport text..."
+
       - |
         if ! grep -q "Bajrang Transport" index.html; then
           echo "FAILED: Bajrang Transport text not found!"
           exit 1
         fi
+
       - echo "SUCCESS: index.html exists and contains Bajrang Transport!"
 
 artifacts:
   files:
     - index.html
-
-**Expected result:**
-- `index.html` exists → PASS
-- `Bajrang Transport` text exists → PASS
-- File missing → BUILD FAILED
-- Text missing → BUILD FAILED

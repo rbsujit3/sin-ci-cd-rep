@@ -1,16 +1,23 @@
-```yaml
 version: 0.2
 
 phases:
   build:
     commands:
-      - echo "Checking index.html..."
-      - test -f index.html || (echo "FAILED: index.html not found!" && exit 1)
-      - echo "Checking Bajrang Transport text..."
-      - grep -q "Bajrang Transport" index.html || (echo "FAILED: Text not found!" && exit 1)
-      - echo "SUCCESS: All checks passed!"
+      - |
+        echo "Validating Bajrang Transport website..."
+
+        if [ ! -f index.html ]; then
+          echo "FAILED: index.html not found"
+          exit 1
+        fi
+
+        if ! grep -qF "Bajrang Transport" index.html; then
+          echo "FAILED: Required text not found"
+          exit 1
+        fi
+
+        echo "SUCCESS: Website validation passed"
 
 artifacts:
   files:
     - index.html
-```

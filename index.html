@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bajrang Transport</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172033;
+      background: linear-gradient(135deg, #f4f7fb, #e8eef7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 850px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(24, 43, 77, 0.12);
+    }
+    .logo {
+      width: 150px;
+      height: 105px;
+      margin: 0 auto 18px;
+      display: block;
+    }
+    h1 {
+      margin: 8px 0 12px;
+      color: #123b68;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      margin: 0 0 38px;
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+    .section-title {
+      margin: 0 0 18px;
+      color: #334155;
+      font-size: 1.1rem;
+    }
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stage {
+      min-width: 135px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #eef5ff;
+      border: 1px solid #d5e5fb;
+      color: #123b68;
+      font-weight: 700;
+    }
+    .arrow {
+      color: #e28a18;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 42px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 36px 20px; }
+      .pipeline { flex-direction: column; }
+      .stage { width: 100%; max-width: 260px; }
+      .arrow { transform: rotate(90deg); line-height: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg class="logo" viewBox="0 0 220 145" role="img" aria-label="Bajrang Transport truck logo" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 28h124v78H14z" rx="8" fill="#123b68"/>
+      <path d="M138 53h38l30 31v22h-68z" fill="#e28a18"/>
+      <path d="M151 62h20l21 22h-41z" fill="#dff1ff"/>
+      <rect x="25" y="40" width="101" height="7" rx="3.5" fill="#e28a18"/>
+      <text x="75" y="76" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">BAJRANG</text>
+      <text x="75" y="93" font-size="10" font-weight="700" text-anchor="middle" fill="#dbeafe">TRANSPORT</text>
+      <circle cx="55" cy="109" r="17" fill="#172033"/>
+      <circle cx="55" cy="109" r="7" fill="#dbe4ef"/>
+      <circle cx="169" cy="109" r="17" fill="#172033"/>
+      <circle cx="169" cy="109" r="7" fill="#dbe4ef"/>
+      <path d="M8 128h204" stroke="#e28a18" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <h1>Bajrang Transport</h1>
+    <p class="tagline">Delivering trust, one journey at a time.</p>
+
+    <h2 class="section-title">AWS CI/CD Deployment Pipeline</h2>
+    <div class="pipeline" aria-label="GitHub to CodePipeline to CodeBuild to S3">
+      <div class="stage">GitHub</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage">CodePipeline</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage">CodeBuild</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage">S3</div>
+    </div>
+
+    <footer>Powered by AWS Static Website Hosting</footer>
+  </main>
+</body>
+</html>
